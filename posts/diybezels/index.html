@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DIY 遮罩分享（RA用）</title><meta name="description" content="给 RGB30 和 RGB10Max3 制作的遮罩，附效果图、PNG 和 RetroArch 配置。"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/_astro/Page.WH5LXgMc.css"><style>.prose{font-size:17px;line-height:1.9;overflow-wrap:anywhere;font-family:Microsoft YaHei,PingFang SC,system-ui,sans-serif}.prose :is(h1,h2,h3,h4,h5,h6){font-weight:700;font-size:1.06em;font-family:inherit;letter-spacing:normal;line-height:1.5;margin:1.4em 0 .6em}.prose h1{font-size:1.7em}.prose h2{font-size:1.4em}.prose h3{font-size:1.2em}.prose hr{margin:1.5em 0;border:none;border-top:1px solid #b9b5a8}.prose :not(pre)>code{padding:.12em .35em;border-radius:4px;font-size:.9em;background:#6a726518}.prose blockquote{margin:20px 0 30px;border-left:3px solid #b38851;padding:6px 20px;color:#73634f;line-height:1.8}.prose p{margin:1em 0;color:inherit;font-family:Georgia,"Noto Serif SC",Songti SC,SimSun,serif;font-size:18px;line-height:2.1}.prose a{color:#086a73;text-decoration:underline}.prose pre{margin:1em 0;background:#25262d;color:#fff;padding:20px;white-space:pre-wrap;border-radius:10px}.prose ul{margin:0;list-style:disc;padding-left:24px}.prose ol{margin:0;list-style:decimal;padding-left:24px}.prose img{display:block;height:auto;max-width:100%;border-radius:6px;margin:18px auto}.prose img[title=图标]{width:64px;margin:12px 0}.prose .post-video{display:block;width:100%;aspect-ratio:16 / 9;border:0}.prose table{border-collapse:collapse;display:block;overflow-x:auto}.prose td,.prose th{padding:6px;border:1px solid #bbb}.prose th{background:#78746710}.prose>:first-child,.prose blockquote>:first-child{margin-top:0}.prose>:last-child,.prose blockquote>:last-child{margin-bottom:0}.read{color:#292720;overflow-wrap:anywhere}.read>h1{margin:0 0 22px;font:600 clamp(28px,4vw,42px)/1.36 Georgia,"Noto Serif SC","Songti SC",SimSun,serif;letter-spacing:0;text-wrap:pretty}.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px;color:#755435;font-size:14px}.post-meta strong{border-radius:4px;padding:2px 7px;background:#eedcc5}.post-meta time{font-variant-numeric:tabular-nums}.read>.post-summary{font-size:16px;color:#6a5745;line-height:1.8;margin:0 0 30px;border-left:3px solid #b38851;padding-left:16px}@media(max-width:600px){.prose,.prose p{font-size:16px;line-height:1.9}.read>h1{margin-bottom:16px}.read>.post-summary{font-size:15px;margin-bottom:24px}}
+</style></head> <body><main class="page reading"> <header class="bar"> <a href="/handhelds/" data-origins="[{&quot;id&quot;:&quot;games&quot;,&quot;title&quot;:&quot;游戏工坊&quot;,&quot;href&quot;:&quot;/games/&quot;}]"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12H3m7-7-7 7 7 7"></path> </svg><bdi>掌机收藏室</bdi></a>  <a class="browse" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"></path> </svg>回到房间</a> </header> <script>
+  {
+    const link = document.querySelector('[data-origins]')
+    const source = new URLSearchParams(location.search).get('from')
+    const from = source === 'tabletop' ? 'games' : source
+    const origin = JSON.parse(link.dataset.origins).find(r => r.id === from)
+    if (origin) {
+      link.href = origin.href
+      link.querySelector('bdi').textContent = origin.title
+    }
+  }
+</script>  <article class="read"> <div class="post-meta">  <time datetime="2023-10-21">2023-10-21</time> <span>工具与资源</span><span>游戏移植与模拟</span> </div> <h1>DIY 遮罩分享（RA用）</h1> <p class="post-summary">给 RGB30 和 RGB10Max3 制作的遮罩，附效果图、PNG 和 RetroArch 配置。</p> <div class="prose"><h2>使用方法</h2>
+<p>  点击效果图下载对应的遮罩包；每个压缩包里都包含「遮罩的 PNG 文件」、「RA 模拟器遮罩的 cfg 配置文件」和「制作遮罩的 PSD 原文件」，将前两项放进模拟器遮罩目录下即可（在 Linux 开源系统中一般为根目录下的「bezels」）。</p>
+<h2>RGB30</h2>
+<h3>PC-Engine</h3>
+<p>  1、简单logo</p>
+<p><a href="/media/rgb30_pks_pce_simplelogo.7z"><img src="/media/1e38ec902cef77ab14a67bb6aaaa34324605c1c7e7c04cfa41ecf3664b5dfe7d.jpg" alt="DIY 遮罩分享（RA用） · 图 1"></a></p>
+<h3>Famicom</h3>
+<p>  1、famicom</p>
+<p><a href="/media/rgb30_pks_fc_famicom.7z"><img src="/media/cf3b3f32d9d0eae915d2843a1ba19ec11e167538c948bac1630175ac68412820.jpg" alt="DIY 遮罩分享（RA用） · 图 2"></a></p>
+<h2>RGB10Max3</h2>
+<h3>NDS</h3>
+<p>  1、冰伊布（横）</p>
+<p><a href="/media/rgb10max3_pks_nds_ice_h.7z"><img src="/media/abee95e9dbe6fa7919f320f6b23122f69a85e5ca1b8f25a6ae05aa548720b597.jpg" alt="DIY 遮罩分享（RA用） · 图 3"></a></p>
+<p>  注：由于在「rgb10max3」上，「drastic」能流畅运行 nds 游戏但不能使用遮罩、「RA 的 nds 核心」能使用遮罩但不能流畅运行 nds 游戏，因此该遮罩没有使用价值，仅作欣赏用。</p>
+</div> </article>  </main></body></html>

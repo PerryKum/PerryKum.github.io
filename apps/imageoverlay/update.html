@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ImageOverlay - 更新日志</title>
+    <meta
+      name="description"
+      content="ImageOverlay 安卓掌机全局遮罩工具的更新日志"
+    />
+    <style>
+      :root {
+        --bg: #0f1220;
+        --bg-soft: #13162b;
+        --text: #e6e7ef;
+        --muted: #9aa0b4;
+        --primary: #7c5cff;
+        --primary-weak: #7c5cff22;
+        --card: #171a31;
+        --border: #2a2f47;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", sans-serif;
+      }
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      code,
+      kbd {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        padding: 0.12rem 0.35rem;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .hero {
+        padding: 72px 0 48px;
+        background: radial-gradient(
+          1200px 500px at 50% -50%,
+          var(--primary-weak),
+          transparent
+        );
+        border-bottom: 1px solid var(--border);
+      }
+      .hero h1 {
+        font-size: 36px;
+        margin: 0 0 12px;
+      }
+      .hero p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+      }
+      .btn .icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+        fill: currentColor;
+        vertical-align: -3px;
+      }
+      .btn.primary {
+        background: var(--primary);
+        border-color: transparent;
+        color: white;
+      }
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(8px);
+        background: color-mix(in oklab, var(--bg) 92%, transparent);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+      .nav .inner {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        height: 56px;
+      }
+      .nav a {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .nav a:hover {
+        color: var(--text);
+      }
+      section {
+        padding: 36px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      h2 {
+        font-size: 22px;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 20px 0 6px;
+        color: var(--text);
+      }
+      ul {
+        margin: 8px 0 0 18px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .version {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin: 24px 0;
+      }
+      .version-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .version-tag {
+        background: var(--primary);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .version-date {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .feature-list {
+        margin: 16px 0;
+      }
+      .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 8px 0;
+      }
+      .feature-icon {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .feature-icon.new {
+        fill: var(--success);
+      }
+      .feature-icon.fix {
+        fill: var(--warning);
+      }
+      .feature-icon.bug {
+        fill: var(--error);
+      }
+      .feature-text {
+        flex: 1;
+      }
+      .known-issues {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+        margin: 16px 0;
+      }
+      .known-issues h4 {
+        margin: 0 0 8px;
+        color: var(--warning);
+      }
+      footer {
+        padding: 40px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <h1>ImageOverlay 更新日志</h1>
+        <p>记录 ImageOverlay 安卓掌机全局遮罩工具的功能更新与问题修复</p>
+        <a class="btn primary" href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 1.06L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"
+            />
+          </svg>
+          返回首页
+        </a>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <div class="container inner">
+        <a href="#v5.2">v5.2</a>
+        <a href="#v5.1">v5.1</a>
+        <a href="#v5.0">v5.0</a>
+        <a href="#v4.0">v4.0</a>
+        <a href="#v3.0">v3.0</a>
+        <a href="#v2.1">v2.1</a>
+        <a href="#v2.0">v2.0</a>
+        <a href="#v1.2">v1.2</a>
+        <a href="#v1.1">v1.1</a>
+        <a href="#v1.0">v1.0</a>
+        <a href="#known-issues">已知问题</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section id="v5.2">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v5.2.0-revolution</span>
+            <span class="version-date">2026.06.14</span>
+            <span class="version-date">[最新版本]</span>
+          </div>
+          <h3>更新内容</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>Android 12 全屏</strong>：修复手势导航模式下遮罩底部留缝、无法铺满物理屏幕的问题
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>Android 12 触摸穿透</strong>：适配系统「不可信触摸拦截」策略，修正仅调整 View 透明度无法穿透的问题
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v5.1">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v5.1.0-revolution</span>
+            <span class="version-date">2026.05.25</span>
+          </div>
+          <h3>新增功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>全局默认配置</strong>：预设页可长按绑定组「设为全局默认」；磁贴/快捷键在未绑定前台时按全局默认或各屏绑定组工作，双屏磁贴支持四态循环（双屏开 / 主屏开 / 副屏开 / 全关）
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>同组遮罩轮换</strong>：快捷键新增「切换上一个 / 下一个遮罩」，在当前应用包名绑定的生效组内循环切换
+              </div>
+            </div>
+          </div>
+
+          <h3>优化改进</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>前台应用栈</strong>：维护前台/后台栈，悬浮球、磁贴、组内切换等统一用栈顶与栈内匹配，以配合各功能管线实现更精确的前台应用检测
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>绑定与自动开启</strong>：同包名多组设默认时互斥；按包名+主/副屏分别自动开遮罩，避免 A 绑主屏误开 B 的副屏；手动切换遮罩不再阻断自动开遮罩与悬浮球启动
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>悬浮球与自动开关解耦</strong>：关闭「自动开启遮罩」时仍可在悬浮球内手动开遮罩；弹窗监听遮罩/配置广播，快捷键切换后「已激活」状态即时刷新
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>多绑定组同包名</strong>：悬浮球按主/副屏 Tab 展示绑定组树状列表；悬浮球与自动开启链路数据隔离，减少状态互相干扰
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>按键绑定</strong>：组合键全部按下即触发、全部抬起后可再次触发；冲突仅禁止完全相同组合，录入时拒绝纯子集并存
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>离开绑定应用关遮罩</strong>：绑定包退后台且不在前台栈顶时，按屏关闭自动开启的遮罩（不依赖桌面包名白名单）
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>悬浮球结束关遮罩</strong>：悬浮球隐藏或销毁时，同步关闭当前会话绑定包在各屏上由悬浮球唤起的激活遮罩
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v5.0">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v5.0.0(revolution)</span>
+            <span class="version-date">2026.05.24</span>
+          </div>
+          <h3>更新内容</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>按键绑定</strong>：新增独立绑定页，扩展支持绑定按键的应用场合；
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>悬浮球</strong>：优化样式和交互，支持贴边收起；
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>稳定性修复</strong>：试修复配置丢失、预设状态与快速使用不同步等问题
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>多屏幕设备</strong>：添加多屏幕（主屏/副屏）支持，覆盖快速使用、建立配置、快捷键呼出遮罩、悬浮球快捷交互等
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v4.0">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v4.0</span>
+            <span class="version-date">2025.09.30</span>
+          </div>
+          <h3>新增功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>GIF 格式支持</strong>：支持选择 GIF 动图作为遮罩，避免
+                oled 可能出现的烧屏
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>悬浮球</strong
+                >：绑定应用内显示，点击可切换组内配置；回到桌面自动隐藏
+              </div>
+            </div>
+          </div>
+
+          <h3>优化改进</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>桌面检测去抖</strong>：排除 SystemUI、增加稳定判定
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>状态同步</strong
+                >：快速使用页与遮罩服务通过广播保持实时同步
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>稳定性与性能</strong
+                >：改进异常处理与线程调度，减少误判与资源占用
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="v3.0">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v3.0</span>
+            <span class="version-date">2025.09.14</span>
+          </div>
+          <h3>新增功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>硬件快捷键支持</strong
+                >：支持绑定硬件按键，通过实体按键快速控制遮罩开关
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>自动关闭功能</strong
+                >：支持回到桌面后自动关闭遮罩，智能管理遮罩状态
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>权限检查页面</strong
+                >：内置权限管理界面，支持快速跳转配置所需权限
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>错误信息显示</strong
+                >：软件崩溃后再次启动会显示错误信息，可复制用于反馈bug
+              </div>
+            </div>
+          </div>
+
+          <h3>优化改进</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>优化应用绑定逻辑</strong
+                >：改进遮罩随组自动切换的逻辑，确保状态同步
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>增强稳定性</strong>：修复多个稳定性问题，提升系统适配性
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>性能优化</strong
+                >：添加防抖处理，避免频繁操作时的性能影响
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v2.1">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v2.1</span>
+            <span class="version-date">2025.09.07</span>
+          </div>
+          <h3>功能与修复</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">添加暗黑模式适配</div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                适配刘海/挖孔屏，新增设置项可选择是否让遮罩覆盖到刘海/挖孔区域
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                设置页添加版本号、版权、开源协议信息并可跳转官网
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复在“快速使用”模式下，遮罩开启时软件被杀死进程后无法正常启动的致命
+                bug
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">修复 nomedia 文件的生成问题</div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复长屏模式下，“快速使用”页显示不全问题
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                删除了独立于组之外的默认配置设置，因为我们现在不需要它了
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="v2.0">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v2.0</span>
+            <span class="version-date">2025.08.31</span>
+          </div>
+
+          <h3>新增功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>应用绑定功能</strong
+                >：支持遮罩组配置绑定应用，随应用自动切换/启动，实现智能遮罩管理
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>全局透明度设置</strong>：支持调整遮罩透明度
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>nomedia</strong
+                >：遮罩媒体文件存放路径添加nomedia标识，避免影响系统图片预览
+              </div>
+            </div>
+          </div>
+
+          <h3>稳定性改进</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>增强稳定性</strong>：修复多个稳定性问题，提升系统适配性
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                <strong>Android 15+ 兼容</strong>：增强对新版本系统的支持
+              </div>
+            </div>
+          </div>
+
+          <h3>使用说明</h3>
+          <ul>
+            <li>
+              <strong>应用绑定</strong>：长按组 →
+              选择"绑定应用"，可将遮罩组与特定应用关联
+            </li>
+            <li>
+              <strong>全局透明度</strong
+              >：在设置页面调整"全局遮罩透明度"滑块，支持实时生效
+            </li>
+            <li>
+              <strong>权限要求</strong
+              >：应用绑定功能需要授予"使用情况访问权限"（USAGE_STATS）
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="v1.2">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v1.2</span>
+            <span class="version-date">2025.08.24</span>
+          </div>
+
+          <h3>Bug 修复</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复在部分安卓设备上（可能大多为品牌手机）可能出现闪退的现象
+              </div>
+            </div>
+          </div>
+
+          <!-- <h3>已通过测试的（安卓手机）设备</h3>
+          <ul>
+            <li>小米15（Android15 - HyperOS 2.0）</li>
+            <li>一加（Android14 - ColorOS 14）</li>
+            <li>OPPO Renol 3（Android15 - ColorOS 15）</li>
+          </ul>
+          <h5>
+            （若您的设备不在上述列表中，且仍存在闪退现象，欢迎加群反馈
+            710807742）
+          </h5> -->
+        </div>
+      </section>
+
+      <section id="v1.1">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v1.1</span>
+            <span class="version-date">2025.08.24</span>
+          </div>
+
+          <h3>新增功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                首次启动软件时，要求用户选择配置文件存储位置
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">新增配置文件迁移功能</div>
+            </div>
+          </div>
+
+          <h3>Bug 修复</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复点击清空缓存设置项时会导致闪退的 bug
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复长按已启动的配置项/组时会导致闪退的 bug
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复启动某一遮罩（快速/默认/配置项）时，其他遮罩逻辑上关闭但遮罩效果不消失导致遮罩堆叠的
+                bug
+              </div>
+            </div>
+            <div class="feature-item">
+              <svg
+                class="feature-icon fix"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+                />
+              </svg>
+              <div class="feature-text">
+                修复删除配置组不生效，且可能导致闪退的 bug
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v1.0">
+        <div class="version">
+          <div class="version-header">
+            <span class="version-tag">v1.0</span>
+            <span class="version-date">初始版本</span>
+          </div>
+
+          <h3>基础功能</h3>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg
+                class="feature-icon new"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4Z"
+                />
+              </svg>
+              <div class="feature-text">
+                基础功能正常，后续功能陆续开发中...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- <section id="known-issues">
+        <h2>已知问题（暂未修复）</h2>
+        <div class="known-issues">
+          <h4>⚠️ 兼容性问题</h4>
+          <p>安卓12、14、15（可能是非游戏机设备）上启动软件会闪退。</p>
+          <p class="muted">
+            我们正在积极调查和解决这个兼容性问题，建议在支持的设备上使用。
+          </p>
+        </div>
+      </section> -->
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="muted">© ImageOverlay. 以 GPL-3.0 开源发布。</div>
+      </div>
+    </footer>
+  </body>
+</html>
