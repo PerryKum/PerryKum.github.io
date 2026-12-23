@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#183e41;--green:#16725f;--paper:#fff9e6;--line:#343834;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;scroll-behavior:smooth}
 body,h1,h2,h3,p{margin:0}
-button,a,summary{cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{background:none;border:none;padding:0;font:inherit}
 a{text-decoration:none}
 svg{display:block;width:1.3em;height:1.3em;fill:currentColor;flex-shrink:0}
@@ -84,9 +84,8 @@ h2{font-weight:900;letter-spacing:.04em;font-size:clamp(28px,3vw,42px);line-heig
 .dots button{width:24px;height:28px}
 .dots button:before{content:"";display:block;margin:auto;width:9px;height:9px;background:#90ae75}
 .dots [aria-pressed=true]:before{background:#246e58}
-article{display:flex;gap:19px}
+article{border-left:4px solid #85b769;padding-left:20px}
 article+article{margin-top:30px}
-article b{font:bold 19px/33px monospace;color:#268168}
 h3{font-size:22px;line-height:1.5;margin-bottom:7px}
 p{color:#476058;line-height:1.9}
 #book{background:#dcf2d8;border-block:3px solid #bcdcb8}
@@ -102,15 +101,6 @@ p{color:#476058;line-height:1.9}
 .detail span{font-size:14px;font-weight:800;color:var(--green)}
 .detail>img{width:31%;max-height:115px;object-fit:contain}
 .detail p{font-size:15px;min-height:4em}
-#faq .wrap{max-width:780px}
-details{border-bottom:2px dashed #c8cdb4}
-details:first-of-type{border-top:2px dashed #c8cdb4}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:18px;font-weight:750;list-style:none;padding:20px 0}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:bold 27px monospace;color:var(--green)}
-details[open] summary:after{content:"−"}
-details p{padding:0 5% 20px 0;overflow-wrap:anywhere}
-.bottom{display:flex;justify-content:center;margin-top:54px}
 footer{background:#163f3c;color:#fffae3;padding:29px 0}
 footer>div{gap:22px;font-size:14px}
 footer .brand{font-size:18px;margin-right:auto;text-shadow:none}
@@ -125,17 +115,15 @@ dialog small{font-size:13px}
 .package svg{font-size:20px}
 .package svg:last-child{margin-left:auto;font-size:16px}
 em{display:block;font:13px/1.6 monospace;opacity:.82}
-#downloads p{font-size:13px;text-align:left;margin:24px 0 12px}
 .notes{color:var(--green);font-weight:700;font-size:14px}
 #pond{display:block;width:100%;aspect-ratio:1.6;position:relative}
 #pond,#reel{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #pond>img:first-child{height:100%;width:100%;object-fit:contain;pointer-events:none}
-#reel{margin:12px auto 5px;min-width:170px}
+#reel{margin:26px auto 5px;min-width:170px}
 #reel[aria-disabled=true]{cursor:default;filter:saturate(.25);transform:none}
 .bob{position:absolute;left:46%;top:49%;width:8%;aspect-ratio:1;background:linear-gradient(#ff5626 50%,#fff8dc 50%);border:3px solid #272937;border-radius:50%}
 .bob:before{content:"";position:absolute;inset:68% -55% -20%;border:2px solid white;border-radius:50%}
 .notice{position:absolute;left:41%;top:9%;width:18%;color:#ffdd29;font:900 70px/1 monospace;-webkit-text-stroke:3px #803922;animation:bob .35s infinite}
-.hint{min-height:3.5em;margin-top:14px;font-size:15px;line-height:1.65;text-wrap:balance}
 .gauge,.notice,.prize{display:none}
 [data-phase=bite] .notice,[data-phase=play] .gauge,[data-phase=win] .prize{display:block}
 [data-phase=win] .bob,[data-phase=play] .bob,[data-phase=lost] .bob{display:none}
@@ -161,7 +149,7 @@ em{display:block;font:13px/1.6 monospace;opacity:.82}
  .duo{grid-template-columns:1fr;gap:40px}.pond-panel{width:min(100%,430px);margin:auto}
  .wrap{max-width:550px}.page{padding:62px 0}.heading{margin-bottom:34px}
  .tank{aspect-ratio:2.25}.species{grid-template-columns:repeat(4,1fr)}.species button{aspect-ratio:1.3}
- h3{font-size:20px}article p,details p{font-size:15px}summary{font-size:16px}
+ h3{font-size:20px}article p{font-size:15px}
  footer>div{gap:12px;font-size:12px;flex-wrap:wrap}footer .brand{font-size:15px;gap:5px}
  dialog.frame{padding:32px 20px 24px}.package{font-size:15px;padding:10px;gap:9px}
 }

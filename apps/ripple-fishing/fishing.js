@@ -76,9 +76,9 @@
     reel.removeAttribute('aria-disabled');
     pond.inert=false;
   }
-  function setPhase(next,title,hint,label){
+  function setPhase(next,title,label){
     game.dataset.phase=phase=next;$('#status').textContent=title;
-    $('.hint').textContent=hint;reel.textContent=label;
+    reel.textContent=label;
     if(showingResult()){
       pond.inert=true;
       reel.focus({preventScroll:true});
@@ -88,24 +88,23 @@
   function cast(){
     reset();
     id=Math.floor(Math.random()*4)*4+(Math.random()<.2?1:0);
-    setPhase('wait','已抛竿','浮漂上方出现叹号时，点击鱼塘或按空格键提竿。','等待咬钩');
+    setPhase('wait','已抛竿','等待咬钩');
     timer=setTimeout(()=>{
-      setPhase('bite','鱼已咬钩','点击鱼塘或按空格键提竿。','提竿');
+      setPhase('bite','鱼已咬钩','提竿');
       timer=setTimeout(lose,3400);
     },1300+Math.random()*1400);
   }
   function lose(){
     const missed=phase==='bite';
-    const hint=missed?'请在叹号出现后 3.4 秒内提竿。':'短按可微调绿条的位置，便于跟随鱼的移动。';
-    reset();setPhase('lost',missed?'错过提竿时机':'鱼已脱钩',hint,'重新抛竿');
+    reset();setPhase('lost',missed?'未及时提竿':'鱼已脱钩','重新抛竿');
   }
   function win(){
     reset();$('.prize').src=src(id);
-    setPhase('win','钓获'+fishList[id].name,fishList[id].lore,'重新抛竿');
+    setPhase('win',fishList[id].name,'重新抛竿');
   }
   function play(){
     clearTimeout(timer);
-    setPhase('play','让鱼留在绿条内','按住时绿条上浮，松开时下沉。右侧进度条填满即可收竿。','按住上浮');
+    setPhase('play','收线中','按住上浮');
     marker.src=src(id);last=performance.now();
     bar=pos=goal=.5;half=.196-.012*(id%4);gain=.42;
     velocity=elapsed=0;turn=.45;
