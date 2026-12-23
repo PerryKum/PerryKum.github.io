@@ -1,58 +1,9 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>【Web前端】用&lt;iframe&gt;在HTML中插入B站视频</title><meta name="description" content="在网页里嵌入 B 站播放器，处理跳转限制和窗口尺寸变化。"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/_astro/Page.WH5LXgMc.css"><link rel="stylesheet" href="/_astro/_slug_.C31ktTsN.css"></head> <body><main class="page reading"> <header class="bar"> <a href="/dev/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12H3m7-7-7 7 7 7"></path> </svg><bdi>开发者空间</bdi></a>  <a class="browse" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"></path> </svg>回到房间</a> </header>   <article class="read"> <div class="post-meta">  <time datetime="2023-08-07">2023-08-07</time> <span>技术笔记</span> </div> <h1>【Web前端】用&lt;iframe&gt;在HTML中插入B站视频</h1> <p class="post-summary">在网页里嵌入 B 站播放器，处理跳转限制和窗口尺寸变化。</p> <div class="prose"><h3>一、用 &lt;iframe&gt; 在 HTML 中插入B站视频</h3>
-<p>  最近在写博客的时候遇到了要在文章中插入视频的需求，由于 <code>&lt;video&gt;</code> 标签要从本地引用资源，因此选择了用 <code>&lt;iframe&gt;</code> 标签接入B站视频的播放器的方法。</p>
-<p>  1、获取嵌入代码：将鼠标悬停在PC网页端B站视频播放器下方的「分享」按钮上，点击弹出元素中的「嵌入代码」获取。</p>
-<p>  2、嵌入代码结构：</p>
-<p>    <code>&lt;iframe src=&quot;//player.bilibili.com/player.html?aid=NNNNNNNN6&amp;bvid=BVXXXXXXXX&amp;cid=NNNNNNNNNN&amp;page=1&amp;autoplay=1&amp;danmaku=1&amp;as_wide=1&amp;t=60&quot; height=&quot;1920&quot; width=&quot;1080&quot; name=&quot;player&quot; allowfullscreen=&quot;true&quot; sandebox=&quot;&quot;&gt;&lt;/iframe&gt;</code></p>
-<p>    <strong>src 参数：(写在 src 引号中链接最后，各项之间用「&amp;」连接)</strong></p>
-<p>    「aid」article id，即视频的 av 号；B站在 2020.03 把 av 号根据一定的算法转换成了 bv 号，所以如果填了 bvid ，那么不填 aid 也可。</p>
-<p>    「bvid」bilibili video id，即视频的 bv 号。</p>
-<p>    「cid」chat id，即视频对应弹幕池的编号，如果填了 aid / bvid，那么不填也可。</p>
-<p>    「page」视频集数（默认为1），即分集视频中的第几集（起始下标为1）。</p>
-<p>    「autoplay」设定视频是否自动播放，1为自动播放、0为禁止自动播放，默认为1；注意：开启自动播放会默认伴随静音开播。</p>
-<p>    「danmaku」是否开启弹幕，1为开启、0为关闭，默认为1。</p>
-<p>    「as_wide」是否宽屏，1为宽屏、0为小屏，默认为1。</p>
-<p>    「t」&lt;iframe&gt;加载完毕时自动跳转至该秒数并自动播放，单位s，默认为0。</p>
-<p>    「high_quality」视频清晰度，1为高清、0为最低清晰度，默认为0；注意：由于&lt;iframe&gt;默认处于未登陆状态，且B站播放器在未登录状态下只允许视频 360p 播放，所以该参数约等于没用。</p>
-<p>    <strong>iframe 参数：（写在 iframe 标签中，各项之间用空格隔开）</strong></p>
-<p>    「src」规定 &lt;iframe&gt; 中显示文档的URL。</p>
-<p>    「height」规定 &lt;iframe&gt; 宽度，单位px。</p>
-<p>    「width」规定 &lt;iframe&gt; 高度，单位px。</p>
-<p>    「name」规定 &lt;iframe&gt; 名称。</p>
-<p>    「allowfullscreen」规定 &lt;iframe&gt; 是否允许全屏播放。</p>
-<p>    「seamless」令 &lt;iframe&gt; 看起来就像是父文档的一部分，是一个 Boolean 值；注意：只有 Chrome 和 Safari 6 支持 &lt;iframe&gt; 标签的 seamless 属性。</p>
-<p>    「sandbox」对 &lt;iframe&gt; 的额外限制，用以提升iFrame的安全性；注意：sandbox 值既可以是用空格分隔的一系列指定的字符串，也可以是一个空字符串（将会启用所有的限制）。</p>
-<p>    其他属性，如「align」、「scrolling」等，HTML5 不支持，建议使用 CSS 代替（建议所有样式有关的属性都尽量使用 CSS 代替）。</p>
-<p>    <strong>sandbox 参数：（写在 sandbox 属性的引号中，各项之间用空格隔开）</strong></p>
-<p>    「allow-same-origin」允许将内容作为普通源来对待，否则嵌入的内容将被视为一个独立的源（跨域）。</p>
-<p>    「allow-top-navigation」允许嵌入的网页对顶级窗口进行导航。</p>
-<p>    「allow-forms」允许提交表单。</p>
-<p>    「allow-scripts」允许脚本执行。</p>
-<p>    「allow-modals」允许弹出提示框。</p>
-<p>    「allow-popups」允许嵌入的网页使用 <code>window.open();</code> 方法弹出窗口。</p>
-<p>    「allow-popups-to-escape-sandbox」允许嵌入的网页使用 <code>window.open();</code> 方法弹出窗口，且弹出的窗口不受沙箱的限制。</p>
-<p>    「allow-downloads-without-user-activation」允许在没有用户激活的情况下，嵌入的网页启动下载。</p>
-<p>    「allow-orientation-lock」允许嵌入的网页用脚本锁定屏幕的方向。</p>
-<p>    「（空字符串）」打开以上所有限制。</p>
-<p>    注意：同时开启「allow-scripts」和「allow-same-origin」将使得嵌入的网页可以通过脚本改变或删除 sandbox 属性。</p>
-<h3>二、更简洁的播放器</h3>
-<p>  方法一：设置 <code>sandbox=&quot;allow-top-navigation allow-same-origin allow-forms allow-scripts&quot;</code> 即可阻止通过 &lt;iframe&gt; 跳转至B站（原理不太懂，但确实有效）。</p>
-<p>  方法二：改用移动网页端B站视频播放器的嵌入代码。</p>
-<p>    <code>&lt;iframe src=&quot;//www.bilibili.com/blackboard/html5mobileplayer.html?bvid=BVXXXXXXXX&amp;page=1&amp;as_wide=1&quot; allowfullscreen=&quot;allowfullscreen&quot;&gt;&lt;/iframe&gt;</code></p>
-<p>    <strong>与PC网页端的不同：</strong></p>
-<p>    1、播放器路径由「//player.bilibili.com/player.html」变为「//www.bilibili.com/blackboard/html5mobileplayer.html」</p>
-<p>    2、界面十分简洁，只有播放/暂停、进度条、弹幕开关、静音、全屏功能，没有跳转功能即不会触发发点击跳转。</p>
-<p>    3、其他参数与上文基本一致，但「autoplay」无论值是什么都会开启自动播放，不赋值会报错，只有不写这个属性才能禁止自动播放。</p>
-<h3>三、&lt;iframe&gt; 大小自适应</h3>
-<p>  因为要维持 &lt;iframe&gt; <code>16:9</code> 的宽高比，因此只需要令 &lt;iframe&gt; 的宽度随窗口宽度变化，再令其高度随宽度按比例变化即可。</p>
-<p>  </p>
-<pre><code class="language-html">&lt;script&gt;
-    const setIframeHeight = () =&gt; {
-        document.getElementById('iframe').style.width = window.innerWidth + 'px';
-        document.getElementById('iframe').style.height = (9 * document.getElementById('iframe').offsetWidth / 16) + 'px';
-    }
-
-    setIframeHeight();
-    addEventListener('resize', setIframeHeight);
-&lt;/script&gt;
-</code></pre>
-</div> </article>  </main></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="../embed-bilibili-iframe/">
+<title>文章已迁移</title>
+<script>location.replace("../embed-bilibili-iframe/" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=../embed-bilibili-iframe/"></noscript>
+</head><body><a href="../embed-bilibili-iframe/">继续阅读</a></body></html>

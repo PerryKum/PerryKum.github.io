@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自己动手配置安卓天马前端</title><meta name="description" content="自己动手配置安卓天马前端"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/_astro/Page.WH5LXgMc.css"><link rel="stylesheet" href="/_astro/_slug_.C31ktTsN.css"></head> <body><main class="page reading"> <header class="bar"> <a href="/handhelds/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12H3m7-7-7 7 7 7"></path> </svg><bdi>掌机研究所</bdi></a>  <a class="browse" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"></path> </svg>回到房间</a> </header>   <article class="read"> <div class="post-meta">  <time datetime="2023-12-01">2023-12-01</time> <span>玩机技巧</span> </div> <h1>自己动手配置安卓天马前端</h1>  <div class="prose"><p>指的是不依靠任何傻瓜包，自己动手安装模拟器、整理游戏、配置天马前端等。</p>
+<p>  要看该教程，您最好对安卓设备如何安装应用、如何连接电脑传输数据等基本知识有所了解，因为本文不会对这些内容进行详解。</p>
+<p>  本教程力求用最通俗的方式讲述配置安卓端天马前端的完整过程，关于配置元数据的具体规则请参考「Pegasus 官方文档」中的「<a href="https://pegasus-frontend.org/docs/user-guide/meta-files/">元数据文件</a>」、「<a href="https://pegasus-frontend.org/docs/dev/meta-syntax/">元数据语法</a>」、「<a href="https://pegasus-frontend.org/docs/user-guide/platform-android/#config-directory">平台说明：Android</a>」以及「<a href="https://pegasus-frontend.org/docs/user-guide/platform-android-example/">Android 示例</a>」几篇文章。</p>
+<h2>独立模拟器（以 AetherSX2 为例）</h2>
+<p>  1、「<a href="https://pegasus-frontend.org/tools/metagen-android/">点击此处</a>」访问 Pegasus 官方的天马配置生成器，在左侧的 List 中找到你要配置的模拟器并选中，然后返回页面右上方并按需选择「点击蓝色按钮下载」或「直接复制灰色框中的内容」。下载好的文件名称为「metadata.pegasus.txt」，这是 Pegasus 优先指定的配置文件名称，尽量不要更改（如果是自己创建文件并手动复制粘贴，那么创建文件的名称也应该与此相同）。</p>
+<p><a href="/media/01ec09d7e4a75ebfe56d24138bffd7b08840ad6991ca37d615b292c390213f21.jpg"><img src="/media/01ec09d7e4a75ebfe56d24138bffd7b08840ad6991ca37d615b292c390213f21.jpg" alt="自己动手配置安卓天马前端 · 图 1"></a></p>
+<p>  2、确保自己的安卓设备上已经安装了「AetherSX2 模拟器」和「Pegasus（天马前端）」。</p>
+<p>  3、打开刚下载好的配置文件：「collection」指的是游戏合集的名称，「shortname」指的是游戏合集的简称，「extension」指的是该合集下会扫描的扩展名，「launch」是启动参数（非必要勿修改）。需要注意的是，在启动参数中，「-n」后面的内容「xyz.aethersx2.android/.EmulationActivity」为您使用模拟器的包名及启动指令，如果您使用了不同包名的模拟器，请自行修改此处。</p>
+<p>  4、将 PS2 游戏放在心仪的目录下，然后在配置文件中添加各项游戏的信息（格式如图）。其中，「game」为游戏名，「file」为游戏文件路径，这两项必填；此外，其它项均为润色观感的附加项（详见「Pegasus 官方文档」中的「<a href="https://pegasus-frontend.org/docs/user-guide/meta-files/">元数据文件</a>」），均为选填。将编辑好的配置文件放在游戏目录中。</p>
+<p><a href="/media/37db27efd86bbc99201d5f423e3927716c9b25da3419752a211e39d53a678843.jpg"><img src="/media/37db27efd86bbc99201d5f423e3927716c9b25da3419752a211e39d53a678843.jpg" alt="自己动手配置安卓天马前端 · 图 2"></a></p>
+<p>  5、添加媒体文件：在游戏目录下新建一个名为「media」的文件夹，在文件夹中新建与各游戏实际文件名称同名的文件夹，将游戏封面命名为「boxFront.jpg」、游戏视频命名为「video.mp4」、游戏 logo 命名为「logo.jpg」，均放在其对应游戏的同名文件夹下。</p>
+<p><a href="/media/886d2131baf580e2d22aab6e01db4323b852c6ca7637984284139c8e0bfc4305.jpg"><img src="/media/886d2131baf580e2d22aab6e01db4323b852c6ca7637984284139c8e0bfc4305.jpg" alt="自己动手配置安卓天马前端 · 图 3"></a></p>
+<p>  6、在安卓设备中打开天马前端，从屏幕右侧向左滑或轻按 start 键，进入设置，在下方「设置游戏目录」中点击绿色的加号，找到 PS2 的游戏目录并选择「metadata.pegasus.txt」文件，然后点击返回，在弹出询问「是否重新载入游戏」时选择「确定」（如果不小心点了「取消」则可以点击下方的「Reload all games」手动刷新）。</p>
+<p>  7、返回主界面，此时就可以看到刚才添加的游戏及其媒体信息了。</p>
+<p><a href="/media/c833db85534ad8610b8edfde980dd7782f857f12128df64acf1a3a31befb217b.jpg"><img src="/media/c833db85534ad8610b8edfde980dd7782f857f12128df64acf1a3a31befb217b.jpg" alt="自己动手配置安卓天马前端 · 图 4"></a></p>
+<p>  注：天马前端调用 PPSSPP 独立模拟器会报错，所以通过天马前端启动 PSP 游戏要调用 RA 模拟器的 PPSSPP 核心。因此这节对 PPSSPP 模拟器不适用。</p>
+<h2>Retroarch（以 GBA 为例）</h2>
+<p>  1、「<a href="https://pegasus-frontend.org/tools/metagen-android/">点击此处</a>」访问 Pegasus 官方的天马配置生成器，在左侧的 List 中找到你要配置的模拟器并选中（注意：请根据 RA 版本选择下载32位/64位对应的配置文件），然后返回页面右上方并按需选择「点击蓝色按钮下载」或「直接复制灰色框中的内容」。下载好的文件名称为「metadata.pegasus.txt」，这是 Pegasus 优先指定的配置文件名称，尽量不要更改（如果是自己创建文件并手动复制粘贴，那么创建文件的名称也应该与此相同）。</p>
+<p><img src="/media/17d7cfd50cc777b1aaba0f23a3c240c4402c8b6b2ed335de4a160ad1bdaa0adf.jpg" alt="自己动手配置安卓天马前端 · 图 5"></p>
+<p>  2、确保自己的安卓设备上已经安装了「Retroarch」及其对应核心，并且已经安装「Pegasus（天马前端）」。</p>
+<p>  3、打开刚下载好的配置文件：「collection」指的是游戏合集的名称，「shortname」指的是游戏合集的简称，「extension」指的是该合集下会扫描的扩展名，「launch」是启动参数（非必要勿修改）。</p>
+<p>  4、将 GBA 游戏放在心仪的目录下，然后在配置文件中添加各项游戏的信息（格式如图）。其中，「game」为游戏名，「file」为游戏文件路径，这两项必填；此外，其它项均为润色观感的附加项（详见「Pegasus 官方文档」中的「<a href="https://pegasus-frontend.org/docs/user-guide/meta-files/">元数据文件</a>」），均为选填。将编辑好的配置文件放在游戏目录中。</p>
+<p><img src="/media/e20d74fb51bd235943d48ba8e47a0d01b12ec3be3c38defe78dc8349eb7e5753.jpg" alt="自己动手配置安卓天马前端 · 图 6"></p>
+<p>  5、添加媒体文件：在游戏目录下新建一个名为「media」的文件夹，在文件夹中新建与各游戏实际文件名称同名的文件夹，将游戏封面命名为「boxFront.jpg」、游戏视频命名为「video.mp4」、游戏 logo 命名为「logo.jpg」，均放在其对应游戏的同名文件夹下。</p>
+<p><img src="/media/5743d6d3ce1eea3a1101f744d310e3e64a60571446a166d42ff5ba0835d18cd4.jpg" alt="自己动手配置安卓天马前端 · 图 7"></p>
+<p>  6、在安卓设备中打开天马前端，从屏幕右侧向左滑或轻按 start 键，进入设置，在下方「设置游戏目录」中点击绿色的加号，找到 GBA 的游戏目录并选择「metadata.pegasus.txt」文件，然后点击返回，在弹出询问「是否重新载入游戏」时选择「确定」（如果不小心点了「取消」则可以点击下方的「Reload all games」手动刷新）。</p>
+<p>  7、返回主界面，此时就可以看到刚才添加的游戏及其媒体信息了。</p>
+<p><img src="/media/29751d8fd2cf6fcef16f6416b81bb4e1ed25a49c637ebff84987c26f39bde183.jpg" alt="自己动手配置安卓天马前端 · 图 8"></p>
+</div> </article>  </main></body></html>

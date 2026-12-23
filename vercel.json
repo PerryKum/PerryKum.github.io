@@ -1,8 +1,190 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/admin", "destination": "https://perrykum.github.io/admin/", "permanent": false },
-    { "source": "/admin/", "destination": "https://perrykum.github.io/admin/", "permanent": false },
-    { "source": "/admin/index.html", "destination": "https://perrykum.github.io/admin/", "permanent": false }
+    {
+      "source": "/admin",
+      "destination": "https://perrykum.github.io/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "destination": "https://perrykum.github.io/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/index.html",
+      "destination": "https://perrykum.github.io/admin/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/evconf",
+      "destination": "/posts/windows-environment-variables/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/evconf/",
+      "destination": "/posts/windows-environment-variables/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ssaa",
+      "destination": "/posts/windows-startup-as-admin/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ssaa/",
+      "destination": "/posts/windows-startup-as-admin/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/bliframe",
+      "destination": "/posts/embed-bilibili-iframe/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/bliframe/",
+      "destination": "/posts/embed-bilibili-iframe/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/trans",
+      "destination": "/posts/tech-reading-list/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/trans/",
+      "destination": "/posts/tech-reading-list/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/n3ds2cia",
+      "destination": "/posts/nintendo-3ds-to-cia/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/n3ds2cia/",
+      "destination": "/posts/nintendo-3ds-to-cia/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/n3dsycaz",
+      "destination": "/posts/nintendo-3ds-remote-install/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/n3dsycaz/",
+      "destination": "/posts/nintendo-3ds-remote-install/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/diybezels",
+      "destination": "/posts/retroarch-diy-bezels/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/diybezels/",
+      "destination": "/posts/retroarch-diy-bezels/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/jports",
+      "destination": "/posts/jelos-ports/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/jports/",
+      "destination": "/posts/jelos-ports/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/pegasus",
+      "destination": "/posts/pegasus-android-setup/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/pegasus/",
+      "destination": "/posts/pegasus-android-setup/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ps1discsemu",
+      "destination": "/posts/retroarch-ps1-multi-disc/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ps1discsemu/",
+      "destination": "/posts/retroarch-ps1-multi-disc/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/pspstick",
+      "destination": "/posts/psp-analog-stick-mod/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/pspstick/",
+      "destination": "/posts/psp-analog-stick-mod/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/q900ra",
+      "destination": "/posts/q900-ps7000-retroarch/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/q900ra/",
+      "destination": "/posts/q900-ps7000-retroarch/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ramacro",
+      "destination": "/posts/retroarch-button-combos/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ramacro/",
+      "destination": "/posts/retroarch-button-combos/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/sdztzn",
+      "destination": "/posts/steam-deck-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/sdztzn/",
+      "destination": "/posts/steam-deck-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/dzhgll",
+      "destination": "/posts/gadget-harem-theory/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/dzhgll/",
+      "destination": "/posts/gadget-harem-theory/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/howtoask",
+      "destination": "/posts/how-to-ask-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/howtoask/",
+      "destination": "/posts/how-to-ask-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/twgx",
+      "destination": "/posts/tengwang-pavilion-preface/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/twgx/",
+      "destination": "/posts/tengwang-pavilion-preface/",
+      "permanent": true
+    }
   ]
 }
