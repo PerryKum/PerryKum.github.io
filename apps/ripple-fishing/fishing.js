@@ -20,22 +20,51 @@
     button.onclick=()=>$('#downloads').showModal();
 
   const ponds=['荷花塘','冰晶泉','枫叶潭','星月湖','满月星湖'];
-  let level=0;
+  const showcase=$('.showcase');
+  const pictures=[$('.preview')];
+  // The last two levels share the same lake. Only the full moon changes.
+  function preloadPond(index){
+    const image=new Image();
+    image.className='preview';
+    image.src='./art/ponds'+index+'.webp';
+    pictures[index]=image;
+    return image;
+  }
+  for(let i=1;i<=3;i++)preloadPond(i);
+  let level=0,requested=0,revision=0;
   const dots=ponds.map((name,id)=>{
     const b=document.createElement('button');b.ariaLabel=name;
+    b.setAttribute('aria-pressed',String(id===0));
     b.onclick=()=>showPond(id);$('.dots').append(b);return b;
   });
-  function showPond(i){
-    level=(i+ponds.length)%ponds.length;
-    $('.preview').src='./art/ponds'+Math.min(3,level)+'.webp';
-    $('.preview').alt=ponds[level];
+  async function showPond(i){
+    const request=++revision;
+    requested=(i+ponds.length)%ponds.length;
+    const slot=Math.min(3,requested);
+    let image=pictures[slot];
+    if(image.complete&&!image.naturalWidth)image=preloadPond(slot);
+    showcase.setAttribute('aria-busy','true');
+    try{
+      await image.decode();
+    }catch{
+      if(request!==revision)return;
+      requested=level;
+      showcase.removeAttribute('aria-busy');
+      return;
+    }
+    if(request!==revision)return;
+    // Commit the decoded picture and its controls together, even on a slow connection.
+    level=requested;
+    image.alt=ponds[level];
+    const current=showcase.querySelector('.preview');
+    if(current!==image)current.replaceWith(image);
     $('.moon').hidden=level!==4;
     $('.select-pond strong').textContent='Lv.'+(1+level)+'　'+ponds[level];
     dots.forEach((b,id)=>b.setAttribute('aria-pressed',String(level===id)));
+    showcase.removeAttribute('aria-busy');
   }
-  $('.select-pond button:first-child').onclick=()=>showPond(level-1);
-  $('.select-pond button:last-child').onclick=()=>showPond(level+1);
-  showPond(0);
+  $('.select-pond button:first-child').onclick=()=>showPond(requested-1);
+  $('.select-pond button:last-child').onclick=()=>showPond(requested+1);
 
   const src=i=>'./art/fish'+i+'.webp';
   const species=fishList.map((fish,i)=>{
