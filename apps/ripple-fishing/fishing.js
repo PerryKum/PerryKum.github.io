@@ -19,10 +19,9 @@
   for(const button of document.querySelectorAll('[data-download]'))
     button.onclick=()=>$('#downloads').showModal();
 
-  const ponds=['荷花塘','冰晶泉','枫叶潭','星月湖','满月星湖'];
+  const ponds=['荷花塘','冰晶泉','红枫潭','星月湖','珊瑚海'];
   const showcase=$('.showcase');
   const pictures=[$('.preview')];
-  // The last two levels share the same lake. Only the full moon changes.
   function preloadPond(index){
     const image=new Image();
     image.className='preview';
@@ -30,7 +29,7 @@
     pictures[index]=image;
     return image;
   }
-  for(let i=1;i<=3;i++)preloadPond(i);
+  for(let i=1;i<ponds.length;i++)preloadPond(i);
   let level=0,requested=0,revision=0;
   const dots=ponds.map((name,id)=>{
     const b=document.createElement('button');b.ariaLabel=name;
@@ -40,7 +39,7 @@
   async function showPond(i){
     const request=++revision;
     requested=(i+ponds.length)%ponds.length;
-    const slot=Math.min(3,requested);
+    const slot=requested;
     let image=pictures[slot];
     if(image.complete&&!image.naturalWidth)image=preloadPond(slot);
     showcase.setAttribute('aria-busy','true');
@@ -58,8 +57,7 @@
     image.alt=ponds[level];
     const current=showcase.querySelector('.preview');
     if(current!==image)current.replaceWith(image);
-    $('.moon').hidden=level!==4;
-    $('.select-pond strong').textContent='Lv.'+(1+level)+'　'+ponds[level];
+    $('.select-pond strong').textContent=ponds[level];
     dots.forEach((b,id)=>b.setAttribute('aria-pressed',String(level===id)));
     showcase.removeAttribute('aria-busy');
   }
@@ -67,27 +65,6 @@
   $('.select-pond button:last-child').onclick=()=>showPond(requested+1);
 
   const src=i=>'./art/fish'+i+'.webp';
-  const species=fishList.map((fish,i)=>{
-    const b=document.createElement('button'),img=new Image();
-    img.src=src(i);img.alt=fish.name;b.title=fish.name;b.append(img);
-    b.onclick=()=>inspect(i);
-    $('.species').append(b);return b;
-  });
-  function inspect(id){
-    const fish=fishList[id];
-    species.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===id)));
-    $('.detail img').src=src(id);
-    $('.detail span').textContent=fish.rarity+'　/　No.'+String(id+1).padStart(2,'0');
-    $('.detail h3').textContent=fish.name;
-    $('.detail p').textContent=fish.lore;
-  }
-  inspect(1);
-  for(const [id,left,top,size] of [[1,13,27,9],[5,27,60,8],[12,36,18,8],[3,47,52,12],[14,61,12,10],[0,67,64,7],[15,78,32,12]]){
-    const swimmer=new Image();swimmer.src=src(id);swimmer.alt='';
-    Object.assign(swimmer.style,{width:size+'%',left:left+'%',top:top+'%',animationDelay:-id*2+'s',animationDuration:9+id%5+'s'});
-    $('.shoal').append(swimmer);
-  }
-
   // A single cast in the level-one pond. No cookies, keyboard hooks or player saves.
   const game=$('#demo'),pond=$('#pond'),reel=$('#reel'),indicator=$('.gauge i'),marker=$('.gauge img');
   let phase='idle',timer,frame,held=false,id,pos,half,bar,velocity,goal,turn,elapsed,gain,last;
@@ -97,7 +74,8 @@
     // Wait for a pause in repeated taps before accepting a new cast.
     clearTimeout(timer);
     reel.setAttribute('aria-disabled','true');
-    timer=setTimeout(()=>reel.removeAttribute('aria-disabled'),resultGuardMs);
+    $('#keep').disabled=true;
+    timer=setTimeout(()=>{reel.removeAttribute('aria-disabled');$('#keep').disabled=false},resultGuardMs);
   }
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function reset(){
@@ -108,6 +86,7 @@
   function setPhase(next,title,label){
     game.dataset.phase=phase=next;$('#status').textContent=title;
     reel.textContent=label;
+    reel.classList.toggle('gold',next!=='win');
     if(showingResult()){
       pond.inert=true;
       reel.focus({preventScroll:true});
@@ -116,7 +95,7 @@
   }
   function cast(){
     reset();
-    id=Math.floor(Math.random()*4)*4+(Math.random()<.2?1:0);
+    id=Math.random()<.8?0:1;
     setPhase('wait','已抛竿','等待咬钩');
     timer=setTimeout(()=>{
       setPhase('bite','鱼已咬钩','提竿');
@@ -129,7 +108,7 @@
   }
   function win(){
     reset();$('.prize').src=src(id);
-    setPhase('win',fishList[id].name,'重新抛竿');
+    setPhase('win',fishNames[id],'重新抛竿');
   }
   function play(){
     clearTimeout(timer);
@@ -186,10 +165,15 @@
     };
   }
   game.addEventListener('keydown',e=>{
-    if(e.code!=='Space'&&(e.code!=='Enter'||e.target.matches('.close')))return;
+    if(e.target.matches('.close,#keep')||!['Space','Enter'].includes(e.code))return;
     e.preventDefault();if(!e.repeat)press();
   });
   game.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();held=false}});
+  $('#keep').onclick=()=>{
+    if(phase!=='win'||reel.hasAttribute('aria-disabled'))return;
+    game.close();
+    aquarium.addCatch(id);
+  };
   window.addEventListener('blur',()=>{held=false});
   game.addEventListener('close',()=>{reset();phase='idle'});
 })();

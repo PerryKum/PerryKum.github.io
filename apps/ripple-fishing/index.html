@@ -16,8 +16,9 @@
   <meta name="description" content="浮光鱼塘，适用于 Windows 和 macOS 的桌面钓鱼游戏。">
   <link rel="icon" href="./art/icon.png">
   <link rel="stylesheet" href="./site.css">
-  <script defer src="./art/catalog.js"></script>
+  <script defer src="./art/visitors.js"></script>
   <script defer src="./meadow.js"></script>
+  <script defer src="./aquarium.js"></script>
   <script defer src="./fishing.js"></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
   <canvas id="meadow" aria-hidden="true"></canvas>
   <header>
     <a class="brand" href="#home"><img src="./art/icon.png" alt="">浮光鱼塘</a>
-    <nav id="nav" aria-label="主导航"><a href="#how">玩法介绍</a><a href="#book">鱼类图鉴</a><a href="https://github.com/PerryKum/RippleFishing/releases">更新记录</a></nav>
+    <nav id="nav" aria-label="主导航"><a href="#how">玩法介绍</a><a href="#book">水族箱</a><a href="https://github.com/PerryKum/RippleFishing/releases">更新记录</a></nav>
     <a class="github" href="https://github.com/PerryKum/RippleFishing" target="_blank" rel="noopener" aria-label="在 GitHub 查看浮光鱼塘"><svg><use href="#git"/></svg><span>GitHub</span></a>
     <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><i></i></button>
   </header>
@@ -66,13 +67,13 @@
     <div class="heading"><h2>玩法介绍</h2></div>
     <div class="duo">
       <div class="pond-panel frame">
-        <div class="showcase"><img class="preview" src="./art/ponds0.webp" alt="荷花塘"><span class="moon" hidden></span></div>
-        <div class="select-pond"><button aria-label="上一级鱼塘">‹</button><strong aria-live="polite">Lv.1　荷花塘</strong><button aria-label="下一级鱼塘">›</button></div>
-        <div class="dots" aria-label="选择鱼塘等级"></div>
+        <div class="showcase"><img class="preview" src="./art/ponds0.webp" alt="荷花塘"></div>
+        <div class="select-pond"><button aria-label="上一个地区">‹</button><strong aria-live="polite">荷花塘</strong><button aria-label="下一个地区">›</button></div>
+        <div class="dots" aria-label="选择地区"></div>
       </div>
       <div class="steps">
-        <article><div><h3>鱼塘</h3><p>打字或挂机都能积累经验，鱼塘最高可升至 5 级。</p></div></article>
-        <article><div><h3>水族箱</h3><p>可饲养 16 种鱼，自选背景和装饰。</p></div></article>
+        <article><div><h3>鱼塘</h3><p>五个地区，80 种鱼。各地鱼塘独立升级。挂机时，所有已解锁的鱼塘都能获得经验，打字只给当前鱼塘加经验。</p></div></article>
+        <article><div><h3>水族箱</h3><p>把钓来的鱼养进缸里，摆上水草和沉木，点点水面喂鱼。</p></div></article>
         <article><div><h3>渔具店</h3><p>卖鱼所得的金币可用于升级鱼竿、鱼线和鱼饵。</p></div></article>
       </div>
     </div>
@@ -80,11 +81,13 @@
 </section>
 <section class="page" id="book">
   <div class="wrap">
-    <div class="heading"><h2>鱼类图鉴</h2></div>
-    <div class="tank frame"><div class="shoal"></div></div>
-    <div class="collection">
-      <div class="species" aria-label="选择鱼种"></div>
-      <div class="detail" aria-live="polite"><img alt=""><div><span></span><h3></h3><p></p></div></div>
+    <div class="heading"><h2>水族箱</h2></div>
+    <div class="tank frame" role="group" aria-label="水族箱">
+      <button class="water-surface" aria-label="点水投食"></button>
+      <img class="plant" src="./art/plant.webp" alt="">
+      <img class="coral" src="./art/coral.webp" alt="">
+      <canvas aria-hidden="true"></canvas>
+      <output class="fish-name" aria-live="polite"></output>
     </div>
   </div>
 </section>
@@ -92,22 +95,25 @@
 <footer><div><a href="#home" class="brand"><img src="./art/icon.png" alt="">浮光鱼塘</a><a href="https://perrykum.top/">PerryKum</a><a href="https://github.com/PerryKum/RippleFishing/releases">更新记录 ↗</a></div></footer>
 <dialog id="downloads" class="frame" aria-labelledby="download-title">
   <button class="close" aria-label="关闭">×</button>
-  <small>RIPPLE FISHING · V1.0.2</small><h2 id="download-title">下载游戏</h2>
-  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.0.2/RippleFishingDesktop-win-x64-Setup.exe"><svg viewBox="0 0 24 24"><path d="M1 4l9-1v8H1zm11-1 11-2v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-2z"/></svg><span>Windows <em>x64 · EXE · 38.0 MB</em></span><svg><use href="#get"/></svg></a>
-  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.0.2/RippleFishing-osx-arm64.zip"><svg viewBox="0 0 24 24"><path id="apple" d="M12 6q0-5 5-6 0 5-5 6m9 3q-5 4 0 9-3 7-6 5-3-1-6 0C3 26-2 6 8 6q4 2 7 0 4-1 6 3"/></svg><span>macOS · Apple 芯片<em>ARM64 · ZIP · 31.6 MB</em></span><svg><use href="#get"/></svg></a>
-  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.0.2/RippleFishing-osx-x64.zip"><svg viewBox="0 0 24 24"><use href="#apple"/></svg><span>macOS · Intel 芯片<em>x64 · ZIP · 32.4 MB</em></span><svg><use href="#get"/></svg></a>
-  <a class="notes" href="https://github.com/PerryKum/RippleFishing/releases/tag/v1.0.2" target="_blank" rel="noopener">版本说明 ↗</a>
+  <small>RIPPLE FISHING · V1.1.0</small><h2 id="download-title">下载游戏</h2>
+  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.1.0/RippleFishingDesktop-win-x64-Setup.exe"><svg viewBox="0 0 24 24"><path d="M1 4l9-1v8H1zm11-1 11-2v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-2z"/></svg><span>Windows <em>x64 · EXE · 43.2 MB</em></span><svg><use href="#get"/></svg></a>
+  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.1.0/RippleFishing-osx-arm64.zip"><svg viewBox="0 0 24 24"><path id="apple" d="M12 6q0-5 5-6 0 5-5 6m9 3q-5 4 0 9-3 7-6 5-3-1-6 0C3 26-2 6 8 6q4 2 7 0 4-1 6 3"/></svg><span>macOS · Apple 芯片<em>ARM64 · ZIP · 36.8 MB</em></span><svg><use href="#get"/></svg></a>
+  <a class="package" href="https://github.com/PerryKum/RippleFishing/releases/download/v1.1.0/RippleFishing-osx-x64.zip"><svg viewBox="0 0 24 24"><use href="#apple"/></svg><span>macOS · Intel 芯片<em>x64 · ZIP · 37.6 MB</em></span><svg><use href="#get"/></svg></a>
+  <a class="notes" href="https://github.com/PerryKum/RippleFishing/releases/tag/v1.1.0" target="_blank" rel="noopener">版本说明 ↗</a>
 </dialog>
 <dialog id="demo" class="frame" aria-labelledby="status">
   <button class="close" aria-label="结束试钓">×</button>
   <small>荷花塘 · LV.1</small>
   <h2 id="status" aria-live="polite">已抛竿</h2>
   <button id="pond" aria-label="提竿与控竿">
-    <img src="./art/ponds0.webp" alt="">
+    <img src="./art/starter.webp" alt="">
     <span class="bob"></span><span class="notice">!</span>
     <span class="gauge"><i></i><img src="./art/fish0.webp" alt=""><b></b></span>
     <img class="prize" src="./art/fish0.webp" alt="">
   </button>
-  <button class="pixel gold" id="reel">等待咬钩</button>
+  <div class="cast-actions">
+    <button class="pixel gold" id="reel">等待咬钩</button>
+    <button class="pixel gold" id="keep">放入水族箱</button>
+  </div>
 </dialog>
 </body></html>
