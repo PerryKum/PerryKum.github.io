@@ -23,6 +23,7 @@
 </head>
 <body>
 <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 12 12"><path d="M3 1h8v8H9V5H8v1H7v1H6v1H5v1H4v1H3v1H1V9h1V8h1V7h1V6h1V5h1V4h1V3H3Z"/></symbol>
   <symbol id="get" viewBox="0 0 24 24"><path d="M10 2h4v10h3V9h3v4h-3v3h-3v2h-4v-2H7v-3H4V9h3v3h3zM2 17h3v3h14v-3h3v6H2z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 2h3v2h4v3h4v3h4v4h-4v3h-4v3H8v2H5z"/></symbol>
   <symbol id="git" viewBox="0 0 24 24"><path d="M12 .5A11.6 11.6 0 0 0 8.3 23c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 5.9 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .5Z"/></symbol>
@@ -33,8 +34,7 @@
   <canvas id="meadow" aria-hidden="true"></canvas>
   <header>
     <a class="brand" href="#home"><img src="./art/icon.png" alt="">浮光鱼塘</a>
-    <nav id="nav" aria-label="主导航"><a href="#how">玩法介绍</a><a href="#book">水族箱</a><a href="https://github.com/PerryKum/RippleFishing/releases">更新记录</a></nav>
-    <a class="github" href="https://github.com/PerryKum/RippleFishing" target="_blank" rel="noopener" aria-label="在 GitHub 查看浮光鱼塘"><svg><use href="#git"/></svg><span>GitHub</span></a>
+    <nav id="nav" aria-label="主导航"><a href="#how">玩法介绍</a><a href="#book">水族箱</a></nav>
     <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><i></i></button>
   </header>
   <div class="sky">
@@ -92,7 +92,22 @@
   </div>
 </section>
 </main>
-<footer><div><a href="#home" class="brand"><img src="./art/icon.png" alt="">浮光鱼塘</a><a href="https://perrykum.top/">PerryKum</a><a href="https://github.com/PerryKum/RippleFishing/releases">更新记录 ↗</a></div></footer>
+<footer id="series">
+  <div>
+    <div class="games">
+      <a href="#home"><img class="icon" src="./art/icon.png" alt=""><img class="wordmark" src="./logo.svg" alt="浮光鱼塘"></a>
+      <a class="sibling" href="https://www.perrykum.top/apps/ripple-farm/" target="_blank" rel="noopener">
+        <img class="icon" src="./art/crop0.png" alt=""><img class="wordmark" src="./art/farm.svg" alt="浮光田园">
+        <svg class="out" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </div>
+    <div class="links">
+      <a href="https://github.com/PerryKum/RippleFishing/releases" target="_blank" rel="noopener">更新记录<svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="creator" href="https://perrykum.top/" target="_blank" rel="noopener">PerryKum<svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="repo" href="https://github.com/PerryKum/RippleFishing" target="_blank" rel="noopener" aria-label="GitHub · 浮光鱼塘"><svg aria-hidden="true"><use href="#git"/></svg></a>
+    </div>
+  </div>
+</footer>
 <dialog id="downloads" class="frame" aria-labelledby="download-title">
   <button class="close" aria-label="关闭">×</button>
   <small>RIPPLE FISHING · V1.1.2</small><h2 id="download-title">下载游戏</h2>
